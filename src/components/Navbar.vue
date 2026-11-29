@@ -1,21 +1,23 @@
 <script setup lang="ts">
-import { onMounted, onUnmounted, ref } from 'vue'
+import { computed, onMounted, onUnmounted, ref } from 'vue'
+import { useRoute } from 'vue-router'
 import { trackSelectContent } from '@/utils/analytics'
 import { Bars3Icon, XMarkIcon } from '@heroicons/vue/24/outline'
 
-const emit = defineEmits<{
-  (e: 'open-ideas-modal'): void
-}>()
-
+const route = useRoute()
 const isMobileMenuOpen = ref(false)
 const activeSection = ref<string>('')
 const isScrolled = ref(false)
+
+const isHomePage = computed(() => route.path === '/' || route.path === '/index.html')
 
 const sectionLinks = [
   { id: 'about', label: 'About' },
   { id: 'experience', label: 'Experience' },
   { id: 'projects', label: 'Work' },
   { id: 'education', label: 'Path' },
+  { id: 'tips', label: 'Tips' },
+  { id: 'beyond-software', label: 'Beyond' },
 ]
 
 function toggleMobileMenu() {
@@ -24,11 +26,6 @@ function toggleMobileMenu() {
 
 function closeMobileMenu() {
   isMobileMenuOpen.value = false
-}
-
-function handleIdeasClick() {
-  closeMobileMenu()
-  emit('open-ideas-modal')
 }
 
 function handleScroll() {
@@ -84,11 +81,11 @@ onUnmounted(() => {
         @click="closeMobileMenu"
       >
         <span
-          class="w-7 h-7 rounded-full bg-neutral-950 text-white flex items-center justify-center font-serif italic text-sm transition-transform duration-300 group-hover:scale-105"
+          class="w-7 h-7 rounded-full bg-neutral-950 text-white flex items-center justify-center font-serif italic text-sm transition-transform duration-300 group-hover:scale-105 group-hover:bg-blue-600"
         >
           Y
         </span>
-        <span>yashagozwan<span class="text-neutral-400">.</span></span>
+        <span>yashagozwan<span class="text-blue-600 font-bold">.</span></span>
       </RouterLink>
 
       <!-- Desktop Navigation -->
@@ -96,32 +93,22 @@ onUnmounted(() => {
         <a
           v-for="item in sectionLinks"
           :key="item.id"
-          :href="`#${item.id}`"
-          class="relative py-1 transition-colors hover:text-neutral-950"
-          :class="activeSection === item.id ? 'text-neutral-950' : 'text-neutral-500'"
+          :href="isHomePage ? `#${item.id}` : `/#${item.id}`"
+          class="relative py-1 transition-colors hover:text-blue-600"
+          :class="activeSection === item.id ? 'text-blue-600 font-bold' : 'text-neutral-500'"
         >
           {{ item.label }}
           <span
             v-if="activeSection === item.id"
-            class="absolute -bottom-0.5 left-0 right-0 h-px bg-neutral-950 transition-all"
+            class="absolute -bottom-0.5 left-0 right-0 h-0.5 bg-blue-600 rounded-full transition-all"
           ></span>
-        </a>
-        <span class="h-3.5 w-px bg-neutral-200" aria-hidden="true"></span>
-        <RouterLink to="/bio" class="hover:text-neutral-950 transition-colors">Bio</RouterLink>
-        <RouterLink to="/hobbies" class="hover:text-neutral-950 transition-colors">Hobbies</RouterLink>
-        <a
-          href="/ideas"
-          class="hover:text-neutral-950 transition-colors"
-          @click.prevent="emit('open-ideas-modal')"
-        >
-          Ideas
         </a>
       </div>
 
       <!-- Desktop CTA -->
       <a
         href="mailto:yashagozwan13@gmail.com"
-        class="hidden md:inline-flex items-center gap-2 px-5 py-2.5 bg-neutral-950 hover:bg-neutral-800 text-white text-xs font-semibold uppercase tracking-widest rounded-full transition-all"
+        class="hidden md:inline-flex items-center gap-2 px-5 py-2.5 bg-neutral-950 hover:bg-blue-600 text-white text-xs font-semibold uppercase tracking-widest rounded-full transition-all shadow-xs hover:shadow-md"
         @click="trackSelectContent('button', 'Nav Say Hello')"
       >
         <span>Contact</span>
@@ -149,49 +136,22 @@ onUnmounted(() => {
       >
         <div class="flex flex-col space-y-1">
           <div class="text-[10px] font-bold uppercase tracking-[0.2em] text-neutral-400 px-2 pt-1 pb-2">
-            Index
+            Navigation
           </div>
           <a
             v-for="item in sectionLinks"
             :key="item.id"
-            :href="`#${item.id}`"
-            class="flex items-center justify-between px-2 py-2.5 text-sm font-medium border-b border-neutral-100 transition-colors"
+            :href="isHomePage ? `#${item.id}` : `/#${item.id}`"
+            class="flex items-center justify-between px-2 py-3 text-sm font-medium border-b border-neutral-100 transition-colors"
             :class="activeSection === item.id ? 'text-neutral-950 font-semibold' : 'text-neutral-600'"
             @click="closeMobileMenu"
           >
             <span>{{ item.label }}</span>
-            <span v-if="activeSection === item.id" class="w-1.5 h-1.5 rounded-full bg-neutral-950"></span>
+            <span v-if="activeSection === item.id" class="w-1.5 h-1.5 rounded-full bg-blue-600"></span>
+            <span v-else class="text-xs text-neutral-400">&rarr;</span>
           </a>
 
-          <div class="text-[10px] font-bold uppercase tracking-[0.2em] text-neutral-400 px-2 pt-5 pb-2">
-            Pages
-          </div>
-          <RouterLink
-            to="/bio"
-            class="flex items-center justify-between px-2 py-2.5 text-sm font-medium text-neutral-600 hover:text-neutral-950 border-b border-neutral-100"
-            @click="closeMobileMenu"
-          >
-            <span>Bio &amp; Profile</span>
-            <span class="text-xs text-neutral-400">&rarr;</span>
-          </RouterLink>
-          <RouterLink
-            to="/hobbies"
-            class="flex items-center justify-between px-2 py-2.5 text-sm font-medium text-neutral-600 hover:text-neutral-950 border-b border-neutral-100"
-            @click="closeMobileMenu"
-          >
-            <span>Hobbies &amp; Discipline</span>
-            <span class="text-xs text-neutral-400">&rarr;</span>
-          </RouterLink>
-          <a
-            href="/ideas"
-            class="flex items-center justify-between px-2 py-2.5 text-sm font-medium text-neutral-600 hover:text-neutral-950"
-            @click.prevent="handleIdeasClick"
-          >
-            <span>Ideas &amp; Reflections</span>
-            <span class="text-xs text-neutral-400">&rarr;</span>
-          </a>
-
-          <div class="pt-5">
+          <div class="pt-6">
             <a
               href="mailto:yashagozwan13@gmail.com"
               class="w-full inline-flex items-center justify-center gap-2 px-5 py-3.5 bg-neutral-950 text-white text-xs font-semibold uppercase tracking-widest rounded-full"

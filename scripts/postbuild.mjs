@@ -126,6 +126,61 @@ const pages = [
     ogImage: 'https://yashagozwan.github.io/images/mother-reflection.jpg',
   },
   {
+    slug: 'tips',
+    title: 'Tips & Engineering Guides | Yasha Gozwan Shuhada',
+    description:
+      'Curated technical guides, architectural blueprints, and software engineering insights by Yasha Gozwan Shuhada.',
+    canonicalUrl: 'https://yashagozwan.github.io/tips',
+    ogTitle: 'Tips & Engineering Guides | Yasha Gozwan Shuhada',
+    ogDescription:
+      'Curated technical guides, architectural blueprints, and software engineering insights by Yasha Gozwan Shuhada.',
+    ogImage: 'https://yashagozwan.github.io/images/yasha-bio.png',
+  },
+  {
+    slug: 'tips/solid-principles',
+    title: 'SOLID Principles in Dart & Flutter | Yasha Gozwan Shuhada',
+    description:
+      'Comprehensive guide to the 5 SOLID software design principles (SRP, OCP, LSP, ISP, DIP) with Dart code, Mermaid diagrams, and Robert C. Martin literature citations.',
+    canonicalUrl: 'https://yashagozwan.github.io/tips/solid-principles',
+    ogTitle: 'SOLID Principles in Dart & Flutter',
+    ogDescription:
+      'Comprehensive guide to the 5 SOLID software design principles (SRP, OCP, LSP, ISP, DIP) with Dart code, Mermaid diagrams, and Robert C. Martin literature citations.',
+    ogImage: 'https://yashagozwan.github.io/images/yasha-bio.png',
+  },
+  {
+    slug: 'tips/injectable-guide',
+    title: 'Mastering Injectable in Dart & Flutter | Yasha Gozwan Shuhada',
+    description:
+      'Practical guide to implementing Dependency Injection and Inversion of Control in Dart & Flutter using injectable and get_it: Theory, Practice, Code Generation, and Architectural Explanations.',
+    canonicalUrl: 'https://yashagozwan.github.io/tips/injectable-guide',
+    ogTitle: 'Mastering Injectable in Dart & Flutter',
+    ogDescription:
+      'Practical guide to implementing Dependency Injection and Inversion of Control in Dart & Flutter using injectable and get_it.',
+    ogImage: 'https://yashagozwan.github.io/images/yasha-bio.png',
+  },
+  {
+    slug: 'tips/design-patterns',
+    title: 'Design Patterns in Modern Software Architecture | Yasha Gozwan Shuhada',
+    description:
+      'Comprehensive guide to software design patterns based on Refactoring.Guru and GoF: Factory, Builder, Adapter, Decorator, Facade, Strategy, Observer, and Command in Dart & Flutter.',
+    canonicalUrl: 'https://yashagozwan.github.io/tips/design-patterns',
+    ogTitle: 'Design Patterns in Modern Software Architecture',
+    ogDescription:
+      'Creational, Structural, and Behavioral design pattern blueprints in Dart & Flutter grounded in SOLID and Clean Architecture.',
+    ogImage: 'https://yashagozwan.github.io/images/yasha-bio.png',
+  },
+  {
+    slug: 'tips/stream-guide',
+    title: 'Mastering Streams in Dart & Flutter | Yasha Gozwan Shuhada',
+    description:
+      'Foundational and production-grade guide to asynchronous streams in Dart and Flutter: async*, yield, StreamController, broadcast multicasting, StreamBuilder, and rigorous memory lifecycle management.',
+    canonicalUrl: 'https://yashagozwan.github.io/tips/stream-guide',
+    ogTitle: 'Mastering Streams in Dart & Flutter',
+    ogDescription:
+      'Foundational and production-grade guide to asynchronous streams in Dart and Flutter: async*, yield, StreamController, broadcast multicasting, StreamBuilder, and memory management.',
+    ogImage: 'https://yashagozwan.github.io/images/yasha-bio.png',
+  },
+  {
     slug: 'admin/login',
     title: 'Sign In — Ideas CMS | Yasha Gozwan Shuhada',
     description: 'Ideas CMS authentication portal.',
