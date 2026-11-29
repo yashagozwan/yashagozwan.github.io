@@ -448,4 +448,62 @@ onUnmounted(() => {
 .article-markdown-body a:hover {
   color: #1d4ed8;
 }
+
+/* Highlight.js Dark Theme for Code Blocks */
+.hljs-keyword,
+.hljs-selector-tag,
+.hljs-subst {
+  color: #93c5fd;
+  font-weight: 600;
+}
+
+.hljs-string,
+.hljs-template-tag,
+.hljs-template-variable,
+.hljs-addition {
+  color: #86efac;
+}
+
+.hljs-type,
+.hljs-built_in {
+  color: #38bdf8;
+  font-weight: 600;
+}
+
+.hljs-title,
+.hljs-title.class_,
+.hljs-title.function_,
+.hljs-function {
+  color: #67e8f9;
+}
+
+.hljs-comment,
+.hljs-quote,
+.hljs-deletion,
+.hljs-meta {
+  color: #71717a;
+  font-style: italic;
+}
+
+.hljs-meta .hljs-keyword {
+  color: #c084fc;
+}
+
+.hljs-number,
+.hljs-regexp,
+.hljs-link {
+  color: #fde047;
+}
+
+.hljs-literal {
+  color: #f87171;
+  font-weight: 600;
+}
+
+.hljs-variable,
+.hljs-params,
+.hljs-attr,
+.hljs-attribute {
+  color: #cbd5e1;
+}
 </style>
