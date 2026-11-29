@@ -101,6 +101,21 @@ const isJyashSectionEnabled = ref(getCachedJyashHomeVisibility())
 const tipsSectionNumber = computed(() => (isJyashSectionEnabled.value ? '06' : '05'))
 const beyondSectionNumber = computed(() => (isJyashSectionEnabled.value ? '07' : '06'))
 
+// Tips Horizontal Carousel Controls & Maximum 5 Featured Cards
+const tipsCarouselRef = ref<HTMLElement | null>(null)
+const tipsScrollAmount = 380
+
+function scrollTipsPrev() {
+  tipsCarouselRef.value?.scrollBy({ left: -tipsScrollAmount, behavior: 'smooth' })
+}
+
+function scrollTipsNext() {
+  tipsCarouselRef.value?.scrollBy({ left: tipsScrollAmount, behavior: 'smooth' })
+}
+
+// Display at most 5 featured cards in the horizontal track
+const featuredTips = computed(() => TIPS_ARTICLES.slice(0, 5))
+
 const beyondCarouselRef = ref<HTMLElement | null>(null)
 const beyondScrollAmount = 360
 
@@ -853,7 +868,7 @@ onUnmounted(() => {
           <span>Engineering Tips &amp; Guides</span>
         </div>
 
-        <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12">
+        <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-6 mb-8">
           <div>
             <h2 class="font-display text-3xl sm:text-4xl md:text-5xl font-bold text-neutral-950 tracking-tight leading-tight">
               Software Architecture <span class="font-serif italic font-normal text-blue-600">Guides</span>
@@ -862,29 +877,58 @@ onUnmounted(() => {
               Curated production blueprints, architectural foundations, and in-depth software design patterns in Dart &amp; Flutter.
             </p>
           </div>
-          <RouterLink
-            to="/tips"
-            class="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-widest text-neutral-950 hover:text-blue-600 transition-colors group shrink-0"
-            @click="trackSelectContent('button', 'Home View All Tips Link')"
-          >
-            <span>Explore All Guides ({{ TIPS_ARTICLES.length }})</span>
-            <span class="transition-transform duration-300 group-hover:translate-x-1">&rarr;</span>
-          </RouterLink>
+
+          <!-- Actions & Carousel Scroll Controls -->
+          <div class="flex items-center gap-4 self-end sm:self-auto shrink-0">
+            <RouterLink
+              to="/tips"
+              class="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-widest text-neutral-950 hover:text-blue-600 transition-colors group"
+              @click="trackSelectContent('button', 'Home View All Tips Link')"
+            >
+              <span>Explore All Guides ({{ TIPS_ARTICLES.length }})</span>
+              <span class="transition-transform duration-300 group-hover:translate-x-1">&rarr;</span>
+            </RouterLink>
+
+            <div class="flex items-center gap-2 pl-2 border-l border-neutral-200">
+              <button
+                id="tips-prev-btn"
+                type="button"
+                aria-label="Scroll tips left"
+                class="w-9 h-9 rounded-full border border-neutral-200 bg-white hover:border-neutral-950 text-neutral-600 hover:text-neutral-950 flex items-center justify-center transition-colors cursor-pointer"
+                @click="scrollTipsPrev"
+              >
+                <ChevronLeftIcon class="w-4 h-4" />
+              </button>
+              <button
+                id="tips-next-btn"
+                type="button"
+                aria-label="Scroll tips right"
+                class="w-9 h-9 rounded-full border border-neutral-200 bg-white hover:border-neutral-950 text-neutral-600 hover:text-neutral-950 flex items-center justify-center transition-colors cursor-pointer"
+                @click="scrollTipsNext"
+              >
+                <ChevronRightIcon class="w-4 h-4" />
+              </button>
+            </div>
+          </div>
         </div>
 
-        <!-- Tips Grid (Adaptive 4-Guide Layout) -->
-        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-2 xl:grid-cols-4 gap-6">
+        <!-- Horizontal Swipeable Track for Tips (Generous, Non-Cramped Card Sizes) -->
+        <div
+          id="tips-carousel"
+          ref="tipsCarouselRef"
+          class="flex gap-6 overflow-x-auto pb-6 pt-2 scroll-smooth snap-x snap-mandatory no-scrollbar"
+        >
           <RouterLink
-            v-for="tip in TIPS_ARTICLES"
+            v-for="tip in featuredTips"
             :key="tip.slug"
             :to="`/tips/${tip.slug}`"
-            class="group bg-[#FAFAFA] border border-neutral-200 hover:border-neutral-950 rounded-2xl p-7 flex flex-col justify-between transition-all duration-300 hover:shadow-lg shadow-xs hover:-translate-y-1 relative"
+            class="group snap-start shrink-0 w-[310px] sm:w-[350px] md:w-[380px] bg-[#FAFAFA] border border-neutral-200 hover:border-neutral-950 rounded-2xl p-7 sm:p-8 flex flex-col justify-between transition-all duration-300 hover:shadow-lg shadow-xs hover:-translate-y-1 relative"
             @click="trackSelectContent('button', `Home Click Tip ${tip.slug}`)"
           >
             <div>
-              <div class="flex items-center justify-between gap-2 mb-4 text-xs font-mono">
+              <div class="flex items-center justify-between gap-3 mb-5 text-xs font-mono">
                 <span
-                  class="px-2.5 py-0.5 rounded-full text-white text-[10px] font-bold uppercase tracking-wider"
+                  class="px-3 py-1 rounded-full text-white text-[10px] font-bold uppercase tracking-wider whitespace-nowrap"
                   :class="
                     tip.slug === 'solid-principles'
                       ? 'bg-blue-600'
@@ -897,17 +941,17 @@ onUnmounted(() => {
                 >
                   {{ tip.badge }}
                 </span>
-                <span class="text-neutral-500 text-[11px] flex items-center gap-1.5 font-mono">
-                  <ClockIcon class="w-3.5 h-3.5 text-neutral-400" />
+                <span class="text-neutral-500 text-[11px] flex items-center gap-1.5 font-mono whitespace-nowrap">
+                  <ClockIcon class="w-3.5 h-3.5 text-neutral-400 shrink-0" />
                   <span>{{ tip.readTime }}</span>
                 </span>
               </div>
 
-              <h3 class="font-display text-xl font-bold text-neutral-950 tracking-tight mb-2 group-hover:text-blue-600 transition-colors leading-snug">
+              <h3 class="font-display text-xl sm:text-2xl font-bold text-neutral-950 tracking-tight mb-2 group-hover:text-blue-600 transition-colors leading-snug">
                 {{ tip.title }}
               </h3>
 
-              <p class="font-serif italic text-xs text-neutral-500 mb-4 line-clamp-1">
+              <p class="font-serif italic text-xs sm:text-sm text-neutral-500 mb-4 line-clamp-1">
                 {{ tip.subtitle }}
               </p>
 
@@ -915,29 +959,58 @@ onUnmounted(() => {
                 {{ tip.description }}
               </p>
 
-              <div class="flex flex-wrap gap-1.5 mb-6">
+              <div class="flex flex-wrap gap-2 mb-6">
                 <span
                   v-for="tag in tip.tags.slice(0, 3)"
                   :key="tag"
-                  class="px-2 py-0.5 rounded-md bg-white border border-neutral-200 text-neutral-700 text-[11px] font-mono"
+                  class="px-2.5 py-1 rounded-md bg-white border border-neutral-200 text-neutral-700 text-[11px] font-mono whitespace-nowrap"
                 >
                   #{{ tag }}
                 </span>
                 <span
                   v-if="tip.tags.length > 3"
-                  class="px-1.5 py-0.5 text-neutral-400 text-[11px] font-mono"
+                  class="px-2 py-1 text-neutral-400 text-[11px] font-mono whitespace-nowrap"
                 >
                   +{{ tip.tags.length - 3 }}
                 </span>
               </div>
             </div>
 
-            <div class="pt-5 border-t border-neutral-200/80 flex items-center justify-between text-xs">
+            <div class="pt-5 border-t border-neutral-200/80 flex items-center justify-between text-xs whitespace-nowrap">
               <span class="font-mono text-neutral-400 text-[11px]">
                 {{ tip.sections.length }} Chapters &bull; Dart
               </span>
               <span class="font-semibold uppercase tracking-widest text-neutral-950 group-hover:text-blue-600 inline-flex items-center gap-1.5 group-hover:translate-x-1 transition-all">
                 <span>Read Guide</span>
+                <span>&rarr;</span>
+              </span>
+            </div>
+          </RouterLink>
+
+          <!-- 5th / Dedicated Knowledge Base Overview Card -->
+          <RouterLink
+            to="/tips"
+            class="group snap-start shrink-0 w-[280px] sm:w-[320px] bg-neutral-950 text-white rounded-2xl p-7 sm:p-8 flex flex-col justify-between transition-all duration-300 hover:shadow-xl hover:-translate-y-1 relative"
+            @click="trackSelectContent('button', 'Home Click All Tips Card')"
+          >
+            <div>
+              <div class="text-[10px] font-mono uppercase tracking-[0.2em] text-blue-400 font-bold mb-4">
+                Full Knowledge Base
+              </div>
+              <h3 class="font-display text-2xl font-bold text-white tracking-tight mb-3">
+                Explore All {{ TIPS_ARTICLES.length }} Architecture Guides &rarr;
+              </h3>
+              <p class="text-xs sm:text-sm text-neutral-400 leading-relaxed">
+                Filter by Software Architecture or Dart &amp; Flutter, search topics, and inspect academic citations and interactive Mermaid diagrams.
+              </p>
+            </div>
+
+            <div class="pt-5 border-t border-neutral-800 flex items-center justify-between text-xs whitespace-nowrap">
+              <span class="font-mono text-neutral-400 text-[11px]">
+                {{ TIPS_ARTICLES.length }} Guides Available
+              </span>
+              <span class="font-semibold uppercase tracking-widest text-blue-400 group-hover:translate-x-1 transition-all inline-flex items-center gap-1">
+                <span>Open Page</span>
                 <span>&rarr;</span>
               </span>
             </div>
