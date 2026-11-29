@@ -20,7 +20,7 @@ function scrollNext() {
   <div class="pt-12 border-t border-neutral-200">
     <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-8">
       <div>
-        <span class="text-[11px] font-bold text-neutral-400 uppercase tracking-[0.2em] block mb-2">
+        <span class="text-[11px] font-bold text-amber-600 uppercase tracking-[0.2em] block mb-2">
           Verified Credentials
         </span>
         <h3 class="font-display text-2xl font-bold text-neutral-950 tracking-tight">
@@ -88,8 +88,11 @@ function scrollNext() {
         </div>
 
         <div class="pt-4 mt-6 border-t border-neutral-100 flex items-center justify-between text-xs">
-          <span class="text-neutral-400">{{ cert.badgeText }}</span>
-          <span class="font-semibold text-neutral-950 inline-flex items-center gap-1 group-hover:translate-x-0.5 transition-transform">
+          <span class="text-neutral-500 flex items-center gap-1.5 font-mono text-[11px]">
+            <span class="w-1.5 h-1.5 rounded-full bg-emerald-500"></span>
+            <span>{{ cert.badgeText }}</span>
+          </span>
+          <span class="font-semibold text-neutral-950 group-hover:text-blue-600 inline-flex items-center gap-1 group-hover:translate-x-0.5 transition-colors">
             Verify &nearr;
           </span>
         </div>

@@ -130,7 +130,7 @@ onUnmounted(() => {
   <div class="bg-white text-neutral-950 font-sans antialiased selection:bg-neutral-950 selection:text-white min-h-screen flex flex-col">
     <!-- Top Reading Progress Indicator -->
     <div
-      class="fixed top-0 left-0 h-1 bg-neutral-950 z-50 transition-all duration-150"
+      class="fixed top-0 left-0 h-1 bg-emerald-600 z-50 transition-all duration-150"
       :style="{ width: `${readingProgress}%` }"
       aria-hidden="true"
     ></div>

@@ -81,11 +81,11 @@ onUnmounted(() => {
         @click="closeMobileMenu"
       >
         <span
-          class="w-7 h-7 rounded-full bg-neutral-950 text-white flex items-center justify-center font-serif italic text-sm transition-transform duration-300 group-hover:scale-105"
+          class="w-7 h-7 rounded-full bg-neutral-950 text-white flex items-center justify-center font-serif italic text-sm transition-transform duration-300 group-hover:scale-105 group-hover:bg-blue-600"
         >
           Y
         </span>
-        <span>yashagozwan<span class="text-neutral-400">.</span></span>
+        <span>yashagozwan<span class="text-blue-600 font-bold">.</span></span>
       </RouterLink>
 
       <!-- Desktop Navigation -->
@@ -94,13 +94,13 @@ onUnmounted(() => {
           v-for="item in sectionLinks"
           :key="item.id"
           :href="isHomePage ? `#${item.id}` : `/#${item.id}`"
-          class="relative py-1 transition-colors hover:text-neutral-950"
-          :class="activeSection === item.id ? 'text-neutral-950' : 'text-neutral-500'"
+          class="relative py-1 transition-colors hover:text-blue-600"
+          :class="activeSection === item.id ? 'text-blue-600 font-bold' : 'text-neutral-500'"
         >
           {{ item.label }}
           <span
             v-if="activeSection === item.id"
-            class="absolute -bottom-0.5 left-0 right-0 h-px bg-neutral-950 transition-all"
+            class="absolute -bottom-0.5 left-0 right-0 h-0.5 bg-blue-600 rounded-full transition-all"
           ></span>
         </a>
       </div>
@@ -108,7 +108,7 @@ onUnmounted(() => {
       <!-- Desktop CTA -->
       <a
         href="mailto:yashagozwan13@gmail.com"
-        class="hidden md:inline-flex items-center gap-2 px-5 py-2.5 bg-neutral-950 hover:bg-neutral-800 text-white text-xs font-semibold uppercase tracking-widest rounded-full transition-all"
+        class="hidden md:inline-flex items-center gap-2 px-5 py-2.5 bg-neutral-950 hover:bg-blue-600 text-white text-xs font-semibold uppercase tracking-widest rounded-full transition-all shadow-xs hover:shadow-md"
         @click="trackSelectContent('button', 'Nav Say Hello')"
       >
         <span>Contact</span>
@@ -147,7 +147,7 @@ onUnmounted(() => {
             @click="closeMobileMenu"
           >
             <span>{{ item.label }}</span>
-            <span v-if="activeSection === item.id" class="w-1.5 h-1.5 rounded-full bg-neutral-950"></span>
+            <span v-if="activeSection === item.id" class="w-1.5 h-1.5 rounded-full bg-blue-600"></span>
             <span v-else class="text-xs text-neutral-400">&rarr;</span>
           </a>
 

@@ -138,8 +138,11 @@ onUnmounted(() => {
     <section class="pt-36 pb-20 md:pt-44 md:pb-28 px-6">
       <div class="max-w-5xl mx-auto">
         <!-- Status & Role Indicator -->
-        <div class="inline-flex items-center gap-2.5 text-xs font-semibold uppercase tracking-[0.2em] text-neutral-500 mb-8">
-          <span class="w-2 h-2 rounded-full bg-neutral-950"></span>
+        <div class="inline-flex items-center gap-2.5 px-3.5 py-1.5 rounded-full bg-neutral-100/80 border border-neutral-200/80 text-xs font-semibold uppercase tracking-[0.16em] text-neutral-600 mb-8">
+          <span class="relative flex h-2 w-2">
+            <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
+            <span class="relative inline-flex rounded-full h-2 w-2 bg-emerald-500"></span>
+          </span>
           <span>Mobile Engineer &mdash; Flutter &amp; Native iOS / Android</span>
         </div>
 
@@ -148,7 +151,7 @@ onUnmounted(() => {
           class="font-display text-4xl sm:text-6xl md:text-7xl font-bold tracking-tight text-neutral-950 leading-[1.08] max-w-4xl mb-8"
         >
           Engineering quiet,
-          <span class="font-serif italic font-normal">resilient</span>
+          <span class="font-serif italic font-normal text-blue-600">resilient</span>
           mobile applications.
         </h1>
 
@@ -159,11 +162,11 @@ onUnmounted(() => {
           on Clean Architecture, Domain-Driven Design, and native platform integration.
         </p>
 
-        <!-- High-Contrast Yin & Yang Actions -->
+        <!-- High-Contrast Actions -->
         <div class="flex flex-wrap items-center gap-3.5 mb-20">
           <a
             href="#projects"
-            class="px-7 py-3.5 bg-neutral-950 hover:bg-neutral-800 text-white rounded-full text-xs font-semibold uppercase tracking-widest transition-all"
+            class="px-7 py-3.5 bg-neutral-950 hover:bg-blue-600 text-white rounded-full text-xs font-semibold uppercase tracking-widest transition-all shadow-xs hover:shadow-md"
             @click="trackSelectContent('button', 'Hero View My Work')"
           >
             Selected Work
@@ -343,8 +346,9 @@ onUnmounted(() => {
                 {{ exp.company }}
               </h3>
               <div v-if="exp.isPrimary" class="pt-1">
-                <span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 bg-neutral-950 text-white text-[10px] font-semibold uppercase tracking-widest rounded-full">
-                  Current Role
+                <span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 bg-blue-50 text-blue-700 border border-blue-200/80 text-[10px] font-semibold uppercase tracking-widest rounded-full">
+                  <span class="w-1.5 h-1.5 rounded-full bg-emerald-500"></span>
+                  <span>Current Role</span>
                 </span>
               </div>
             </div>
@@ -423,7 +427,7 @@ onUnmounted(() => {
             </div>
             <h2 class="font-display text-3xl md:text-5xl font-bold text-white tracking-tight">
               Production Case Studies
-              <span class="font-serif italic font-normal text-neutral-400 block sm:inline">&amp; Architecture</span>
+              <span class="font-serif italic font-normal text-blue-400 block sm:inline">&amp; Architecture</span>
             </h2>
           </div>
           <p class="text-sm text-neutral-400 max-w-sm leading-relaxed">
@@ -441,7 +445,7 @@ onUnmounted(() => {
             role="button"
             aria-haspopup="dialog"
             :aria-label="`View case study for ${project.title}`"
-            class="group bg-neutral-900/50 border border-neutral-800 hover:border-white/70 rounded-2xl p-7 transition-all duration-300 cursor-pointer flex flex-col justify-between"
+            class="group bg-neutral-900/50 border border-neutral-800 hover:border-blue-500/50 rounded-2xl p-7 transition-all duration-300 cursor-pointer flex flex-col justify-between"
             @click="openProject(project, $event)"
             @keydown.enter.prevent="openProject(project, $event)"
             @keydown.space.prevent="openProject(project, $event)"
@@ -449,7 +453,7 @@ onUnmounted(() => {
             <div>
               <div class="flex items-center justify-between text-xs font-mono text-neutral-500 mb-6">
                 <span>0{{ idx + 1 }} / {{ project.company }}</span>
-                <span class="text-neutral-400 group-hover:text-white transition-colors">
+                <span class="text-neutral-400 group-hover:text-blue-400 transition-colors">
                   Case Study &nearr;
                 </span>
               </div>
@@ -852,7 +856,7 @@ onUnmounted(() => {
         <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12">
           <div>
             <h2 class="font-display text-3xl sm:text-4xl md:text-5xl font-bold text-neutral-950 tracking-tight leading-tight">
-              Software Architecture <span class="font-serif italic font-normal text-neutral-500">Guides</span>
+              Software Architecture <span class="font-serif italic font-normal text-blue-600">Guides</span>
             </h2>
             <p class="text-sm sm:text-base text-neutral-600 mt-3 max-w-2xl leading-relaxed">
               Curated production blueprints, architectural foundations, and in-depth software design patterns in Dart &amp; Flutter.
@@ -860,7 +864,7 @@ onUnmounted(() => {
           </div>
           <RouterLink
             to="/tips"
-            class="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-widest text-neutral-950 hover:text-neutral-600 transition-colors group shrink-0"
+            class="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-widest text-neutral-950 hover:text-blue-600 transition-colors group shrink-0"
             @click="trackSelectContent('button', 'Home View All Tips Link')"
           >
             <span>Explore All Guides ({{ TIPS_ARTICLES.length }})</span>
@@ -879,7 +883,16 @@ onUnmounted(() => {
           >
             <div>
               <div class="flex items-center justify-between gap-2 mb-4 text-xs font-mono">
-                <span class="px-2.5 py-0.5 rounded-full bg-neutral-950 text-white text-[10px] font-bold uppercase tracking-wider">
+                <span
+                  class="px-2.5 py-0.5 rounded-full text-white text-[10px] font-bold uppercase tracking-wider"
+                  :class="
+                    tip.slug === 'solid-principles'
+                      ? 'bg-blue-600'
+                      : tip.slug === 'injectable-guide'
+                        ? 'bg-emerald-600'
+                        : 'bg-amber-600'
+                  "
+                >
                   {{ tip.badge }}
                 </span>
                 <span class="text-neutral-500 text-[11px] flex items-center gap-1.5 font-mono">
@@ -888,7 +901,7 @@ onUnmounted(() => {
                 </span>
               </div>
 
-              <h3 class="font-display text-xl font-bold text-neutral-950 tracking-tight mb-2 group-hover:text-neutral-900 transition-colors leading-snug">
+              <h3 class="font-display text-xl font-bold text-neutral-950 tracking-tight mb-2 group-hover:text-blue-600 transition-colors leading-snug">
                 {{ tip.title }}
               </h3>
 
@@ -921,7 +934,7 @@ onUnmounted(() => {
               <span class="font-mono text-neutral-400 text-[11px]">
                 {{ tip.sections.length }} Chapters &bull; Dart
               </span>
-              <span class="font-semibold uppercase tracking-widest text-neutral-950 inline-flex items-center gap-1.5 group-hover:translate-x-1 transition-transform">
+              <span class="font-semibold uppercase tracking-widest text-neutral-950 group-hover:text-blue-600 inline-flex items-center gap-1.5 group-hover:translate-x-1 transition-all">
                 <span>Read Guide</span>
                 <span>&rarr;</span>
               </span>
@@ -932,7 +945,7 @@ onUnmounted(() => {
         <!-- Interactive Footnote Banner -->
         <div class="mt-10 p-6 rounded-2xl bg-[#FAFAFA] border border-neutral-200 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
           <div class="flex items-center gap-3">
-            <div class="w-10 h-10 rounded-full bg-neutral-950 text-white flex items-center justify-center font-serif italic text-base shrink-0">
+            <div class="w-10 h-10 rounded-full bg-blue-50 text-blue-600 border border-blue-200 flex items-center justify-center font-serif italic text-base shrink-0">
               &sect;
             </div>
             <div>
@@ -944,7 +957,7 @@ onUnmounted(() => {
           </div>
           <RouterLink
             to="/tips"
-            class="inline-flex items-center justify-center gap-2 px-5 py-2.5 bg-neutral-950 hover:bg-neutral-800 text-white text-xs font-semibold uppercase tracking-widest rounded-full transition-all shrink-0"
+            class="inline-flex items-center justify-center gap-2 px-5 py-2.5 bg-neutral-950 hover:bg-blue-600 text-white text-xs font-semibold uppercase tracking-widest rounded-full transition-all shrink-0 shadow-xs hover:shadow-md"
             @click="trackSelectContent('button', 'Home Open Full Tips Knowledge Base')"
           >
             <span>Open Knowledge Base</span>
@@ -965,7 +978,7 @@ onUnmounted(() => {
               <span>Beyond Software</span>
             </div>
             <h2 class="font-display text-2xl sm:text-3xl font-bold text-neutral-950 tracking-tight">
-              Life, Discipline &amp; <span class="font-serif italic font-normal text-neutral-500">Reflections</span>
+              Life, Discipline &amp; <span class="font-serif italic font-normal text-amber-600">Reflections</span>
             </h2>
             <p class="text-xs sm:text-sm text-neutral-500 mt-1 max-w-xl">
               Philosophy readings, strength training discipline, essays, and personal reflections outside of code.
@@ -1007,7 +1020,7 @@ onUnmounted(() => {
             class="group snap-start shrink-0 w-[290px] sm:w-[330px] md:w-[350px] bg-white border border-neutral-200 hover:border-neutral-950 rounded-2xl p-7 flex flex-col justify-between transition-all duration-300 hover:shadow-lg shadow-xs hover:-translate-y-1 min-h-[320px]"
           >
             <div>
-              <div class="text-xs font-mono text-neutral-400 mb-4">01 / PROFILE</div>
+              <div class="text-xs font-mono text-blue-600 font-semibold mb-4">01 / PROFILE</div>
               <h3 class="font-display text-xl font-bold text-neutral-950 mb-2">
                 Biography &amp; Ethos
               </h3>
@@ -1028,7 +1041,7 @@ onUnmounted(() => {
             @click="trackSelectContent('button', 'Index View Hobbies Section')"
           >
             <div>
-              <div class="text-xs font-mono text-neutral-400 mb-4">02 / DISCIPLINE</div>
+              <div class="text-xs font-mono text-emerald-600 font-semibold mb-4">02 / DISCIPLINE</div>
               <h3 class="font-display text-xl font-bold text-neutral-950 mb-2">
                 Hobbies &amp; Passions
               </h3>
@@ -1049,7 +1062,7 @@ onUnmounted(() => {
             @click.prevent="openIdeasModal('Index View Ideas Section')"
           >
             <div>
-              <div class="text-xs font-mono text-neutral-400 mb-4">03 / ARCHIVE</div>
+              <div class="text-xs font-mono text-amber-400 font-semibold mb-4">03 / ARCHIVE</div>
               <h3 class="font-display text-xl font-bold text-white mb-2">
                 Ideas &amp; Reflections
               </h3>

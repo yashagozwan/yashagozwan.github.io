@@ -52,7 +52,7 @@ onMounted(() => {
       <!-- Section Hero Header -->
       <section class="max-w-3xl space-y-5">
         <div class="inline-flex items-center gap-2 text-xs font-mono uppercase tracking-[0.2em] text-neutral-400">
-          <span class="w-2 h-2 rounded-full bg-neutral-950"></span>
+          <span class="w-2 h-2 rounded-full bg-blue-600"></span>
           <span>Engineering Knowledge Base</span>
         </div>
 
@@ -74,7 +74,7 @@ onMounted(() => {
             :class="
               selectedCategory === cat
                 ? 'bg-neutral-950 text-white shadow-xs'
-                : 'bg-neutral-100 hover:bg-neutral-200 text-neutral-600'
+                : 'bg-neutral-100 hover:bg-neutral-200 text-neutral-600 hover:text-blue-600'
             "
             @click="selectedCategory = cat"
           >
@@ -87,7 +87,7 @@ onMounted(() => {
       <section class="space-y-8">
         <div class="flex items-center justify-between text-xs font-mono text-neutral-400 uppercase tracking-widest pb-3 border-b border-neutral-200">
           <span class="flex items-center gap-2">
-            <SparklesIcon class="w-4 h-4 text-neutral-950" />
+            <SparklesIcon class="w-4 h-4 text-blue-600" />
             <span>Educational Guides ({{ filteredArticles.length }})</span>
           </span>
           <span>Industry Best Practices</span>
@@ -102,7 +102,16 @@ onMounted(() => {
             <!-- Article Meta Header -->
             <div class="flex flex-wrap items-center justify-between gap-4">
               <div class="flex flex-wrap items-center gap-3 text-xs font-mono">
-                <span class="px-3 py-1 rounded-full bg-neutral-950 text-white font-bold uppercase tracking-wider text-[10px]">
+                <span
+                  class="px-3 py-1 rounded-full text-white font-bold uppercase tracking-wider text-[10px]"
+                  :class="
+                    article.slug === 'solid-principles'
+                      ? 'bg-blue-600'
+                      : article.slug === 'injectable-guide'
+                        ? 'bg-emerald-600'
+                        : 'bg-amber-600'
+                  "
+                >
                   {{ article.badge }}
                 </span>
                 <span class="text-neutral-500 font-semibold uppercase tracking-wider">
@@ -124,7 +133,7 @@ onMounted(() => {
             <div class="space-y-2">
               <RouterLink
                 :to="`/tips/${article.slug}`"
-                class="block group-hover:text-neutral-700 transition-colors"
+                class="block group-hover:text-blue-600 transition-colors"
               >
                 <h2 class="font-display text-2xl sm:text-3xl md:text-4xl font-bold text-neutral-950 tracking-tight leading-tight">
                   {{ article.title }}
@@ -142,14 +151,14 @@ onMounted(() => {
             </p>
 
             <!-- Book Sources / Reference Pills -->
-            <div class="p-5 rounded-2xl bg-white border border-neutral-200 space-y-2">
-              <div class="text-[11px] font-mono uppercase tracking-widest text-neutral-400 font-bold flex items-center gap-2">
-                <BookOpenIcon class="w-4 h-4 text-neutral-600" />
+            <div class="p-5 rounded-2xl bg-white border border-neutral-200/90 space-y-2">
+              <div class="text-[11px] font-mono uppercase tracking-widest text-amber-600 font-bold flex items-center gap-2">
+                <BookOpenIcon class="w-4 h-4 text-amber-600" />
                 <span>References &amp; Theoretical Foundations:</span>
               </div>
               <ul class="text-xs text-neutral-700 space-y-1 font-mono">
                 <li v-for="(src, idx) in article.sources" :key="idx" class="flex items-center gap-2">
-                  <span class="w-1.5 h-1.5 rounded-full bg-neutral-400"></span>
+                  <span class="w-1.5 h-1.5 rounded-full bg-amber-500/70"></span>
                   <span>{{ src }}</span>
                 </li>
               </ul>
@@ -160,7 +169,7 @@ onMounted(() => {
               <span
                 v-for="tag in article.tags"
                 :key="tag"
-                class="text-[11px] font-mono text-neutral-600 bg-neutral-100 px-3 py-1 rounded-full border border-neutral-200"
+                class="text-[11px] font-mono text-neutral-600 bg-neutral-100 px-3 py-1 rounded-full border border-neutral-200 hover:border-blue-300 hover:text-blue-700 transition-colors"
               >
                 #{{ tag }}
               </span>
@@ -175,7 +184,7 @@ onMounted(() => {
 
             <RouterLink
               :to="`/tips/${article.slug}`"
-              class="inline-flex items-center justify-center gap-2 px-6 py-3 bg-neutral-950 hover:bg-neutral-800 text-white rounded-full text-xs font-semibold uppercase tracking-widest transition-all group-hover:shadow-md"
+              class="inline-flex items-center justify-center gap-2 px-6 py-3 bg-neutral-950 hover:bg-blue-600 text-white rounded-full text-xs font-semibold uppercase tracking-widest transition-all group-hover:shadow-md"
               @click="trackSelectContent('button', `Tips Index Open ${article.slug}`)"
             >
               <span>Explore Full Guide</span>

@@ -115,12 +115,12 @@ onUnmounted(() => {
                   class="flex items-center gap-2.5 px-3 py-2.5 rounded-xl text-xs font-medium transition-all"
                   :class="
                     activeSectionId === item.id
-                      ? 'bg-neutral-950 text-white font-semibold shadow-xs'
-                      : 'text-neutral-600 hover:text-neutral-950 hover:bg-neutral-100'
+                      ? 'bg-neutral-950 text-white font-semibold shadow-xs ring-1 ring-blue-500/40'
+                      : 'text-neutral-600 hover:text-blue-600 hover:bg-neutral-100'
                   "
                   @click.prevent="handleItemClick(item.id)"
                 >
-                  <span class="w-5 text-[10px] font-mono text-neutral-400" :class="{ 'text-neutral-300': activeSectionId === item.id }">
+                  <span class="w-5 text-[10px] font-mono" :class="activeSectionId === item.id ? 'text-blue-400 font-bold' : 'text-neutral-400'">
                     {{ index < 9 ? `0${index + 1}` : index + 1 }}
                   </span>
                   <span class="line-clamp-1">{{ item.shortTitle || item.title }}</span>
@@ -165,14 +165,14 @@ onUnmounted(() => {
           class="group flex items-start gap-3 px-3 py-2 rounded-xl text-xs transition-all relative cursor-pointer"
           :class="
             activeSectionId === item.id
-              ? 'bg-neutral-950 text-white font-semibold shadow-xs'
-              : 'text-neutral-600 hover:text-neutral-950 hover:bg-neutral-100/80 font-normal'
+              ? 'bg-neutral-950 text-white font-semibold shadow-xs ring-1 ring-blue-500/30'
+              : 'text-neutral-600 hover:text-blue-600 hover:bg-neutral-100/80 font-normal'
           "
           @click.prevent="handleItemClick(item.id)"
         >
           <span
             class="w-4 font-mono text-[10px] pt-0.5"
-            :class="activeSectionId === item.id ? 'text-neutral-300' : 'text-neutral-400'"
+            :class="activeSectionId === item.id ? 'text-blue-400 font-bold' : 'text-neutral-400'"
           >
             {{ index < 9 ? `0${index + 1}` : index + 1 }}
           </span>
@@ -182,8 +182,8 @@ onUnmounted(() => {
         </a>
       </nav>
 
-      <div class="p-4 rounded-xl border border-neutral-200 bg-[#FAFAFA] space-y-2">
-        <div class="text-[10px] font-mono uppercase tracking-widest text-neutral-400 font-bold">
+      <div class="p-4 rounded-xl border border-amber-200/80 bg-amber-50/40 space-y-2">
+        <div class="text-[10px] font-mono uppercase tracking-widest text-amber-700 font-bold">
           {{ referenceTitle }}
         </div>
         <p class="text-[11px] text-neutral-600 leading-relaxed">
