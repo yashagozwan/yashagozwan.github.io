@@ -872,8 +872,8 @@ onUnmounted(() => {
           </RouterLink>
         </div>
 
-        <!-- 3-Column Tips Grid -->
-        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 md:gap-8">
+        <!-- Tips Grid (Adaptive 4-Guide Layout) -->
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-2 xl:grid-cols-4 gap-6">
           <RouterLink
             v-for="tip in TIPS_ARTICLES"
             :key="tip.slug"
@@ -890,7 +890,9 @@ onUnmounted(() => {
                       ? 'bg-blue-600'
                       : tip.slug === 'injectable-guide'
                         ? 'bg-emerald-600'
-                        : 'bg-amber-600'
+                        : tip.slug === 'stream-guide'
+                          ? 'bg-emerald-600'
+                          : 'bg-amber-600'
                   "
                 >
                   {{ tip.badge }}

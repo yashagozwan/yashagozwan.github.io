@@ -82,6 +82,38 @@
     <priority>0.85</priority>
   </url>
   
+  <!-- Tips & Knowledge Base -->
+  <url>
+    <loc>https://yashagozwan.github.io/tips</loc>
+    <lastmod>2026-11-29</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://yashagozwan.github.io/tips/solid-principles</loc>
+    <lastmod>2026-11-29</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.85</priority>
+  </url>
+  <url>
+    <loc>https://yashagozwan.github.io/tips/injectable-guide</loc>
+    <lastmod>2026-11-29</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.85</priority>
+  </url>
+  <url>
+    <loc>https://yashagozwan.github.io/tips/design-patterns</loc>
+    <lastmod>2026-11-29</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.85</priority>
+  </url>
+  <url>
+    <loc>https://yashagozwan.github.io/tips/stream-guide</loc>
+    <lastmod>2026-11-29</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.85</priority>
+  </url>
+
   <!-- External Resources Linked -->
   <url>
     <loc>https://github.com/yashagozwan</loc>

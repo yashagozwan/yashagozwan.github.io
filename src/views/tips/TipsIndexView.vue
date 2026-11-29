@@ -109,7 +109,9 @@ onMounted(() => {
                       ? 'bg-blue-600'
                       : article.slug === 'injectable-guide'
                         ? 'bg-emerald-600'
-                        : 'bg-amber-600'
+                        : article.slug === 'stream-guide'
+                          ? 'bg-emerald-600'
+                          : 'bg-amber-600'
                   "
                 >
                   {{ article.badge }}

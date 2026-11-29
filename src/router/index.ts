@@ -132,6 +132,24 @@ const router = createRouter({
       },
     },
     {
+      path: '/tips/stream-guide',
+      name: 'tips-stream-guide',
+      alias: [
+        '/tips/stream-guide.html',
+        '/tips/stream-guide/',
+        '/tips/stream',
+        '/tips/stream.html',
+        '/tips/streams',
+        '/tips/streams.html',
+      ],
+      component: () => import('@/views/tips/StreamGuideView.vue'),
+      meta: {
+        title: 'Mastering Streams in Dart & Flutter | Yasha Gozwan Shuhada',
+        description:
+          'Foundational and production-grade guide to asynchronous streams in Dart and Flutter: async*, yield, StreamController, broadcast multicasting, StreamBuilder, and rigorous memory lifecycle management.',
+      },
+    },
+    {
       path: '/admin/login',
       name: 'admin-login',
       alias: ['/admin/login.html'],

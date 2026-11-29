@@ -70,6 +70,23 @@ import dpObserverId from '@/content/tips/design-patterns/id/08-behavioral-observ
 import dpCommandId from '@/content/tips/design-patterns/id/09-behavioral-command-chain.md?raw'
 import dpRefId from '@/content/tips/design-patterns/id/10-conclusion-and-references.md?raw'
 
+// English source markdown (Stream Guide)
+import stream01En from '@/content/tips/stream-guide/en/01-asynchronous-programming.md?raw'
+import stream02En from '@/content/tips/stream-guide/en/02-what-is-stream.md?raw'
+import stream03En from '@/content/tips/stream-guide/en/03-future-vs-stream.md?raw'
+import stream04En from '@/content/tips/stream-guide/en/04-stream-pipeline-and-lifecycle.md?raw'
+import stream05En from '@/content/tips/stream-guide/en/05-async-generators-and-yield.md?raw'
+import stream06En from '@/content/tips/stream-guide/en/06-listening-with-listen.md?raw'
+import stream07En from '@/content/tips/stream-guide/en/07-sequential-await-for.md?raw'
+import stream08En from '@/content/tips/stream-guide/en/08-stream-controller.md?raw'
+import stream09En from '@/content/tips/stream-guide/en/09-single-subscription-vs-broadcast.md?raw'
+import stream10En from '@/content/tips/stream-guide/en/10-error-handling-and-completion.md?raw'
+import stream11En from '@/content/tips/stream-guide/en/11-flutter-streambuilder.md?raw'
+import stream12En from '@/content/tips/stream-guide/en/12-case-study-manual-counter.md?raw'
+import stream13En from '@/content/tips/stream-guide/en/13-best-practices-and-pitfalls.md?raw'
+import stream14En from '@/content/tips/stream-guide/en/14-exercises-and-mini-project.md?raw'
+import stream15En from '@/content/tips/stream-guide/en/15-summary-glossary-references.md?raw'
+
 export interface TipSection {
   id: string
   title: string
@@ -627,9 +644,130 @@ export const DESIGN_PATTERNS_ARTICLE_ID: TipArticle = {
   fullMarkdown: [dpCalloutId, ...designPatternsSectionsId.map((s) => s.markdown)].join('\n\n---\n\n'),
 }
 
+export const streamSectionsEn: TipSection[] = [
+  {
+    id: '1-understanding-asynchronous-programming',
+    title: '1. Understanding Asynchronous Programming',
+    shortTitle: 'Async Programming',
+    markdown: stream01En,
+  },
+  {
+    id: '2-what-is-a-stream',
+    title: '2. What is a Stream?',
+    shortTitle: 'What is a Stream',
+    markdown: stream02En,
+  },
+  {
+    id: '3-future-vs-stream-architectural-comparison',
+    title: '3. Future vs. Stream: Architectural Comparison',
+    shortTitle: 'Future vs. Stream',
+    markdown: stream03En,
+  },
+  {
+    id: '4-stream-pipeline-lifecycle',
+    title: '4. Stream Pipeline & Subscription Lifecycle',
+    shortTitle: 'Stream Pipeline',
+    markdown: stream04En,
+  },
+  {
+    id: '5-creating-streams-with-async-and-yield',
+    title: '5. Creating Streams with async* and yield',
+    shortTitle: 'async* & yield',
+    markdown: stream05En,
+  },
+  {
+    id: '6-listening-to-streams-with-listen',
+    title: '6. Listening to Streams with listen()',
+    shortTitle: 'listen() & Subscriptions',
+    markdown: stream06En,
+  },
+  {
+    id: '7-sequential-stream-iteration-with-await-for',
+    title: '7. Sequential Stream Iteration with await for',
+    shortTitle: 'await for Loop',
+    markdown: stream07En,
+  },
+  {
+    id: '8-event-management-with-streamcontroller',
+    title: '8. Event Management with StreamController',
+    shortTitle: 'StreamController',
+    markdown: stream08En,
+  },
+  {
+    id: '9-single-subscription-vs-broadcast-streams',
+    title: '9. Single-Subscription vs. Broadcast Streams',
+    shortTitle: 'Single vs. Broadcast',
+    markdown: stream09En,
+  },
+  {
+    id: '10-error-handling-stream-completion',
+    title: '10. Error Handling & Stream Completion',
+    shortTitle: 'Error Handling',
+    markdown: stream10En,
+  },
+  {
+    id: '11-reactive-flutter-ui-with-streambuilder',
+    title: '11. Reactive Flutter UI with StreamBuilder',
+    shortTitle: 'StreamBuilder',
+    markdown: stream11En,
+  },
+  {
+    id: '12-case-study-production-grade-manual-counter',
+    title: '12. Case Study: Production-Grade Manual Counter',
+    shortTitle: 'Counter Case Study',
+    markdown: stream12En,
+  },
+  {
+    id: '13-best-practices-pitfalls-memory-leaks',
+    title: '13. Best Practices, Pitfalls & Memory Leaks',
+    shortTitle: 'Best Practices',
+    markdown: stream13En,
+  },
+  {
+    id: '14-exercises-mini-project-coding-challenges',
+    title: '14. Exercises, Mini Project & Challenges',
+    shortTitle: 'Exercises & Project',
+    markdown: stream14En,
+  },
+  {
+    id: '15-summary-glossary-academic-references',
+    title: '15. Summary, Glossary & Academic References',
+    shortTitle: 'Summary & Citations',
+    markdown: stream15En,
+  },
+]
+
+const streamCalloutEn = `> **Stream & Reactive Architecture Masterclass**: A foundational yet production-grade guide to asynchronous programming, event pipelines, and reactive state in Dart 3.x and Flutter. Built upon official documentation and API contracts from the Dart & Flutter engineering teams.`
+
+export const STREAM_ARTICLE_EN: TipArticle = {
+  slug: 'stream-guide',
+  title: 'Mastering Streams in Dart & Flutter',
+  subtitle: 'Theory • Practice • Explanations • Production Patterns in Dart 3.x & Flutter',
+  description:
+    'Comprehensive guide to asynchronous streams in Dart and Flutter: async*, yield, StreamController, broadcast multicasting, error handling, StreamBuilder, and rigorous memory lifecycle management.',
+  category: 'Dart & Flutter',
+  readTime: '24 min read',
+  publishedAt: '2026-11-29',
+  author: 'Yasha Gozwan Shuhada',
+  badge: 'Dart & Flutter',
+  sources: [
+    'Dart Language Team — Asynchronous Programming & Generators (dart.dev)',
+    'Dart Core API — Stream<T>, StreamController<T> & StreamSubscription<T>',
+    'Flutter Framework Team — StreamBuilder<T> & AsyncSnapshot Widget Architecture',
+  ],
+  tags: ['Dart', 'Flutter', 'Stream', 'Async', 'Reactive Programming', 'StreamBuilder', 'Architecture'],
+  sections: streamSectionsEn,
+  fullMarkdown: [streamCalloutEn, ...streamSectionsEn.map((s) => s.markdown)].join('\n\n---\n\n'),
+}
+
 // Default export is English ("default nya english")
 export const SOLID_ARTICLE = SOLID_ARTICLE_EN
-export const TIPS_ARTICLES: TipArticle[] = [SOLID_ARTICLE_EN, INJECTABLE_ARTICLE_EN, DESIGN_PATTERNS_ARTICLE_EN]
+export const TIPS_ARTICLES: TipArticle[] = [
+  SOLID_ARTICLE_EN,
+  INJECTABLE_ARTICLE_EN,
+  DESIGN_PATTERNS_ARTICLE_EN,
+  STREAM_ARTICLE_EN,
+]
 
 export function getArticleBySlug(slug: string, lang: 'en' | 'id' = 'en'): TipArticle | undefined {
   if (slug === 'solid-principles') {
@@ -640,6 +778,9 @@ export function getArticleBySlug(slug: string, lang: 'en' | 'id' = 'en'): TipArt
   }
   if (slug === 'design-patterns' || slug === 'design-patterns-guide') {
     return lang === 'id' ? DESIGN_PATTERNS_ARTICLE_ID : DESIGN_PATTERNS_ARTICLE_EN
+  }
+  if (slug === 'stream-guide' || slug === 'stream' || slug === 'streams') {
+    return STREAM_ARTICLE_EN
   }
   return TIPS_ARTICLES.find((a) => a.slug === slug)
 }
