@@ -78,6 +78,60 @@ const router = createRouter({
       },
     },
     {
+      path: '/tips',
+      name: 'tips',
+      alias: ['/tips.html', '/tips/'],
+      component: () => import('@/views/tips/TipsIndexView.vue'),
+      meta: {
+        title: 'Tips & Engineering Guides | Yasha Gozwan Shuhada',
+        description:
+          'Kumpulan panduan teknis, prinsip arsitektur perangkat lunak, dan wawasan rekayasa software oleh Yasha Gozwan Shuhada.',
+      },
+    },
+    {
+      path: '/tips/solid-principles',
+      name: 'tips-solid-principles',
+      alias: ['/tips/solid-principles.html', '/tips/solid-principles/'],
+      component: () => import('@/views/tips/SolidPrinciplesView.vue'),
+      meta: {
+        title: 'Panduan Dasar SOLID Principles dalam Dart | Yasha Gozwan Shuhada',
+        description:
+          'Panduan komprehensif 5 prinsip desain perangkat lunak SOLID (SRP, OCP, LSP, ISP, DIP) dengan implementasi kode Dart, diagram Mermaid, dan rujukan buku Robert C. Martin.',
+      },
+    },
+    {
+      path: '/tips/injectable-guide',
+      name: 'tips-injectable-guide',
+      alias: [
+        '/tips/injectable-guide.html',
+        '/tips/injectable-guide/',
+        '/tips/injectable',
+        '/tips/injectable.html',
+      ],
+      component: () => import('@/views/tips/InjectableGuideView.vue'),
+      meta: {
+        title: 'Mastering Injectable in Dart & Flutter | Yasha Gozwan Shuhada',
+        description:
+          'Practical guide to implementing Dependency Injection and Inversion of Control in Dart & Flutter using injectable and get_it: Theory, Practice, Code Generation, and Architectural Explanations.',
+      },
+    },
+    {
+      path: '/tips/design-patterns',
+      name: 'tips-design-patterns',
+      alias: [
+        '/tips/design-patterns.html',
+        '/tips/design-patterns/',
+        '/tips/design-patterns-guide',
+        '/tips/design-patterns-guide.html',
+      ],
+      component: () => import('@/views/tips/DesignPatternsView.vue'),
+      meta: {
+        title: 'Design Patterns in Modern Software Architecture | Yasha Gozwan Shuhada',
+        description:
+          'Comprehensive guide to software design patterns based on Refactoring.Guru and GoF: Factory, Builder, Adapter, Decorator, Facade, Strategy, Observer, and Command in Dart & Flutter.',
+      },
+    },
+    {
       path: '/admin/login',
       name: 'admin-login',
       alias: ['/admin/login.html'],
@@ -129,6 +183,9 @@ const router = createRouter({
 
 router.afterEach((to) => {
   if (typeof document !== 'undefined') {
+    // Purge any stray error containers injected by external libraries
+    document.querySelectorAll('[id^="dsvg-"], [id^="dmermaid"]').forEach((stray) => stray.remove())
+
     const title = (to.meta.title as string) || 'Yasha Gozwan Shuhada | Mobile Engineer'
     document.title = title
 

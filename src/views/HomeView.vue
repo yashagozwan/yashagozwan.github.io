@@ -23,6 +23,8 @@ import {
   subscribeJyashHomeVisibility,
   getCachedJyashHomeVisibility,
 } from '@/services/siteSettingsService'
+import { ChevronLeftIcon, ChevronRightIcon, ClockIcon } from '@heroicons/vue/24/outline'
+import { TIPS_ARTICLES } from '@/data/tipsRegistry'
 
 const isIdeasModalOpen = ref(false)
 const activeHighlight = ref<EngineeringHighlight | null>(null)
@@ -96,6 +98,19 @@ function handleProfileImgError(e: Event) {
 let cleanupScrollTracking: (() => void) | null = null
 let cleanupJyashSetting: (() => void) | null = null
 const isJyashSectionEnabled = ref(getCachedJyashHomeVisibility())
+const tipsSectionNumber = computed(() => (isJyashSectionEnabled.value ? '06' : '05'))
+const beyondSectionNumber = computed(() => (isJyashSectionEnabled.value ? '07' : '06'))
+
+const beyondCarouselRef = ref<HTMLElement | null>(null)
+const beyondScrollAmount = 360
+
+function scrollBeyondPrev() {
+  beyondCarouselRef.value?.scrollBy({ left: -beyondScrollAmount, behavior: 'smooth' })
+}
+
+function scrollBeyondNext() {
+  beyondCarouselRef.value?.scrollBy({ left: beyondScrollAmount, behavior: 'smooth' })
+}
 
 onMounted(async () => {
   cleanupScrollTracking = initScrollDepthTracking()
@@ -825,20 +840,171 @@ onUnmounted(() => {
       </div>
     </section>
 
-    <!-- 06 / BEYOND CODE (Editorial Index to /bio, /hobbies, /ideas) -->
-    <section class="py-20 md:py-28 px-6 border-t border-neutral-200 bg-[#FAFAFA]">
+    <!-- 06 / TIPS & GUIDES (Dedicated Software Engineering Knowledge Base Section) -->
+    <section id="tips" class="py-24 md:py-32 px-6 border-t border-neutral-200 bg-white">
       <div class="max-w-5xl mx-auto">
         <div class="flex items-center gap-3 text-xs font-mono uppercase tracking-[0.2em] text-neutral-400 mb-10">
-          <span>{{ isJyashSectionEnabled ? '06' : '05' }}</span>
+          <span>{{ tipsSectionNumber }}</span>
           <span class="w-8 h-px bg-neutral-300"></span>
-          <span>Beyond Software</span>
+          <span>Engineering Tips &amp; Guides</span>
         </div>
 
-        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12">
+          <div>
+            <h2 class="font-display text-3xl sm:text-4xl md:text-5xl font-bold text-neutral-950 tracking-tight leading-tight">
+              Software Architecture <span class="font-serif italic font-normal text-neutral-500">Guides</span>
+            </h2>
+            <p class="text-sm sm:text-base text-neutral-600 mt-3 max-w-2xl leading-relaxed">
+              Curated production blueprints, architectural foundations, and in-depth software design patterns in Dart &amp; Flutter.
+            </p>
+          </div>
+          <RouterLink
+            to="/tips"
+            class="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-widest text-neutral-950 hover:text-neutral-600 transition-colors group shrink-0"
+            @click="trackSelectContent('button', 'Home View All Tips Link')"
+          >
+            <span>Explore All Guides ({{ TIPS_ARTICLES.length }})</span>
+            <span class="transition-transform duration-300 group-hover:translate-x-1">&rarr;</span>
+          </RouterLink>
+        </div>
+
+        <!-- 3-Column Tips Grid -->
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 md:gap-8">
+          <RouterLink
+            v-for="tip in TIPS_ARTICLES"
+            :key="tip.slug"
+            :to="`/tips/${tip.slug}`"
+            class="group bg-[#FAFAFA] border border-neutral-200 hover:border-neutral-950 rounded-2xl p-7 flex flex-col justify-between transition-all duration-300 hover:shadow-lg shadow-xs hover:-translate-y-1 relative"
+            @click="trackSelectContent('button', `Home Click Tip ${tip.slug}`)"
+          >
+            <div>
+              <div class="flex items-center justify-between gap-2 mb-4 text-xs font-mono">
+                <span class="px-2.5 py-0.5 rounded-full bg-neutral-950 text-white text-[10px] font-bold uppercase tracking-wider">
+                  {{ tip.badge }}
+                </span>
+                <span class="text-neutral-500 text-[11px] flex items-center gap-1.5 font-mono">
+                  <ClockIcon class="w-3.5 h-3.5 text-neutral-400" />
+                  <span>{{ tip.readTime }}</span>
+                </span>
+              </div>
+
+              <h3 class="font-display text-xl font-bold text-neutral-950 tracking-tight mb-2 group-hover:text-neutral-900 transition-colors leading-snug">
+                {{ tip.title }}
+              </h3>
+
+              <p class="font-serif italic text-xs text-neutral-500 mb-4 line-clamp-1">
+                {{ tip.subtitle }}
+              </p>
+
+              <p class="text-sm text-neutral-600 leading-relaxed mb-6 line-clamp-3">
+                {{ tip.description }}
+              </p>
+
+              <div class="flex flex-wrap gap-1.5 mb-6">
+                <span
+                  v-for="tag in tip.tags.slice(0, 3)"
+                  :key="tag"
+                  class="px-2 py-0.5 rounded-md bg-white border border-neutral-200 text-neutral-700 text-[11px] font-mono"
+                >
+                  #{{ tag }}
+                </span>
+                <span
+                  v-if="tip.tags.length > 3"
+                  class="px-1.5 py-0.5 text-neutral-400 text-[11px] font-mono"
+                >
+                  +{{ tip.tags.length - 3 }}
+                </span>
+              </div>
+            </div>
+
+            <div class="pt-5 border-t border-neutral-200/80 flex items-center justify-between text-xs">
+              <span class="font-mono text-neutral-400 text-[11px]">
+                {{ tip.sections.length }} Chapters &bull; Dart
+              </span>
+              <span class="font-semibold uppercase tracking-widest text-neutral-950 inline-flex items-center gap-1.5 group-hover:translate-x-1 transition-transform">
+                <span>Read Guide</span>
+                <span>&rarr;</span>
+              </span>
+            </div>
+          </RouterLink>
+        </div>
+
+        <!-- Interactive Footnote Banner -->
+        <div class="mt-10 p-6 rounded-2xl bg-[#FAFAFA] border border-neutral-200 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+          <div class="flex items-center gap-3">
+            <div class="w-10 h-10 rounded-full bg-neutral-950 text-white flex items-center justify-center font-serif italic text-base shrink-0">
+              &sect;
+            </div>
+            <div>
+              <div class="text-[10px] font-mono uppercase tracking-widest text-neutral-400 font-bold">Architecture Knowledge Base</div>
+              <p class="text-xs sm:text-sm text-neutral-700 font-medium">
+                Deep architectural Mermaid diagrams, production-grade Dart codebases, and authoritative literature citations.
+              </p>
+            </div>
+          </div>
+          <RouterLink
+            to="/tips"
+            class="inline-flex items-center justify-center gap-2 px-5 py-2.5 bg-neutral-950 hover:bg-neutral-800 text-white text-xs font-semibold uppercase tracking-widest rounded-full transition-all shrink-0"
+            @click="trackSelectContent('button', 'Home Open Full Tips Knowledge Base')"
+          >
+            <span>Open Knowledge Base</span>
+            <span>&rarr;</span>
+          </RouterLink>
+        </div>
+      </div>
+    </section>
+
+    <!-- BEYOND SOFTWARE (Editorial Carousel / Horizontal Scroll to /bio, /hobbies, /ideas, /mother-quotes) -->
+    <section id="beyond-software" class="py-20 md:py-28 px-6 border-t border-neutral-200 bg-[#FAFAFA]">
+      <div class="max-w-5xl mx-auto">
+        <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-8">
+          <div>
+            <div class="flex items-center gap-3 text-xs font-mono uppercase tracking-[0.2em] text-neutral-400 mb-3">
+              <span>{{ beyondSectionNumber }}</span>
+              <span class="w-8 h-px bg-neutral-300"></span>
+              <span>Beyond Software</span>
+            </div>
+            <h2 class="font-display text-2xl sm:text-3xl font-bold text-neutral-950 tracking-tight">
+              Life, Discipline &amp; <span class="font-serif italic font-normal text-neutral-500">Reflections</span>
+            </h2>
+            <p class="text-xs sm:text-sm text-neutral-500 mt-1 max-w-xl">
+              Philosophy readings, strength training discipline, essays, and personal reflections outside of code.
+            </p>
+          </div>
+
+          <!-- Carousel Scroll Controls -->
+          <div class="flex items-center gap-2 self-end sm:self-auto shrink-0">
+            <button
+              id="beyond-prev-btn"
+              type="button"
+              aria-label="Scroll left"
+              class="w-9 h-9 rounded-full border border-neutral-200 bg-white hover:border-neutral-950 text-neutral-600 hover:text-neutral-950 flex items-center justify-center transition-colors cursor-pointer"
+              @click="scrollBeyondPrev"
+            >
+              <ChevronLeftIcon class="w-4 h-4" />
+            </button>
+            <button
+              id="beyond-next-btn"
+              type="button"
+              aria-label="Scroll right"
+              class="w-9 h-9 rounded-full border border-neutral-200 bg-white hover:border-neutral-950 text-neutral-600 hover:text-neutral-950 flex items-center justify-center transition-colors cursor-pointer"
+              @click="scrollBeyondNext"
+            >
+              <ChevronRightIcon class="w-4 h-4" />
+            </button>
+          </div>
+        </div>
+
+        <!-- Horizontal Swipeable Track -->
+        <div
+          id="beyond-carousel"
+          ref="beyondCarouselRef"
+          class="flex gap-5 overflow-x-auto pb-4 pt-2 scroll-smooth snap-x snap-mandatory no-scrollbar"
+        >
           <!-- 01. Bio -->
           <RouterLink
             to="/bio"
-            class="group bg-white border border-neutral-200 hover:border-neutral-950 rounded-2xl p-7 flex flex-col justify-between transition-all"
+            class="group snap-start shrink-0 w-[290px] sm:w-[330px] md:w-[350px] bg-white border border-neutral-200 hover:border-neutral-950 rounded-2xl p-7 flex flex-col justify-between transition-all duration-300 hover:shadow-lg shadow-xs hover:-translate-y-1 min-h-[320px]"
           >
             <div>
               <div class="text-xs font-mono text-neutral-400 mb-4">01 / PROFILE</div>
@@ -858,7 +1024,7 @@ onUnmounted(() => {
           <!-- 02. Hobbies -->
           <RouterLink
             to="/hobbies"
-            class="group bg-white border border-neutral-200 hover:border-neutral-950 rounded-2xl p-7 flex flex-col justify-between transition-all"
+            class="group snap-start shrink-0 w-[290px] sm:w-[330px] md:w-[350px] bg-white border border-neutral-200 hover:border-neutral-950 rounded-2xl p-7 flex flex-col justify-between transition-all duration-300 hover:shadow-lg shadow-xs hover:-translate-y-1 min-h-[320px]"
             @click="trackSelectContent('button', 'Index View Hobbies Section')"
           >
             <div>
@@ -879,7 +1045,7 @@ onUnmounted(() => {
           <!-- 03. Ideas & Reflections -->
           <a
             href="/ideas"
-            class="group bg-neutral-950 text-white rounded-2xl p-7 flex flex-col justify-between transition-all hover:bg-neutral-900"
+            class="group snap-start shrink-0 w-[290px] sm:w-[330px] md:w-[350px] bg-neutral-950 text-white rounded-2xl p-7 flex flex-col justify-between transition-all duration-300 hover:bg-neutral-900 hover:shadow-xl shadow-xs hover:-translate-y-1 min-h-[320px]"
             @click.prevent="openIdeasModal('Index View Ideas Section')"
           >
             <div>
@@ -903,7 +1069,7 @@ onUnmounted(() => {
           <!-- 04. The Last Wealth (Mother Quotes Card) -->
           <RouterLink
             to="/mother-quotes"
-            class="group relative overflow-hidden rounded-2xl p-7 flex flex-col justify-between transition-all duration-300 border border-neutral-200 hover:border-neutral-950 shadow-xs hover:shadow-lg min-h-[280px]"
+            class="group snap-start shrink-0 w-[290px] sm:w-[330px] md:w-[350px] relative overflow-hidden rounded-2xl p-7 flex flex-col justify-between transition-all duration-300 border border-neutral-200 hover:border-neutral-950 shadow-xs hover:shadow-lg hover:-translate-y-1 min-h-[320px]"
             @click="trackSelectContent('button', 'Index View Mother Quotes Card')"
           >
             <!-- Background Flower Painting -->
@@ -980,6 +1146,8 @@ onUnmounted(() => {
         <div class="pt-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-neutral-500">
           <div class="flex items-center gap-3 flex-wrap">
             <p>&copy; {{ new Date().getFullYear() }} Yasha Gozwan Shuhada. Crafted in monochrome.</p>
+            <span class="text-neutral-700 hidden sm:inline">&bull;</span>
+            <RouterLink to="/tips" class="hover:text-white transition-colors">Tips</RouterLink>
             <span class="text-neutral-700 hidden sm:inline">&bull;</span>
             <RouterLink to="/mother-quotes" class="hover:text-white transition-colors">Mother Quotes</RouterLink>
           </div>
